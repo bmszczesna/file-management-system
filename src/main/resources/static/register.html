@@ -1,0 +1,34 @@
+<!DOCTYPE html>
+<html lang="pl">
+<head>
+    <meta charset="UTF-8">
+    <title>Rejestracja</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="style.css">
+    <script src="script.js" defer></script>
+</head>
+<body>
+<div class="container">
+    <h2>Utwórz konto</h2>
+    <p class="subtitle">Dołącz do bezpiecznej wymiany plików.</p>
+
+    <div class="input-group">
+        <i class="fa-solid fa-user icon"></i>
+        <input type="text" id="username" placeholder="Wybierz login">
+    </div>
+
+    <div class="input-group">
+        <i class="fa-solid fa-lock icon"></i>
+        <input type="password" id="password" placeholder="Ustaw silne hasło">
+        <i class="fa-solid fa-eye toggle-password" onclick="togglePassword()"></i>
+    </div>
+
+    <button onclick="performAction('/api/register')">
+        Zarejestruj się <div class="spinner"></div>
+    </button>
+
+    <p id="result"></p>
+    <a href="login.html" class="link">Masz już konto? Zaloguj się</a>
+</div>
+</body>
+</html>

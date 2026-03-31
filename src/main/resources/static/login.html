@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="pl">
+<head>
+    <meta charset="UTF-8">
+    <title>Logowanie</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
+    <link rel="stylesheet" href="style.css">
+    <script src="script.js" defer></script>
+</head>
+<body>
+<div class="container">
+    <h2>Witaj ponownie</h2>
+    <p class="subtitle">Zaloguj się, aby uzyskać dostęp do plików.</p>
+
+    <div id="step-1">
+        <div class="input-group">
+            <i class="fa-solid fa-user icon"></i>
+            <input type="text" id="username" placeholder="Login">
+        </div>
+
+        <div class="input-group">
+            <i class="fa-solid fa-lock icon"></i>
+            <input type="password" id="password" placeholder="Hasło">
+            <i class="fa-solid fa-eye toggle-password" onclick="togglePassword()"></i>
+        </div>
+
+        <button onclick="performLogin()">
+            Dalej <div class="spinner"></div>
+        </button>
+    </div>
+
+    <div id="step-2" style="display: none;">
+        <i class="fa-solid fa-shield-halved logo-icon" style="font-size: 32px; margin-bottom: 10px;"></i>
+        <p style="font-size: 14px; margin-bottom: 15px; color: var(--text-secondary);">Wpisz kod weryfikacyjny z aplikacji Google Authenticator.</p>
+
+        <div class="input-group">
+            <i class="fa-solid fa-key icon"></i>
+            <input type="text" id="code" placeholder="Kod 6-cyfrowy" style="text-align: center; letter-spacing: 3px; font-size: 18px; padding-right: 45px;">
+        </div>
+
+        <button onclick="performVerification()">
+            Zatwierdź <div class="spinner"></div>
+        </button>
+    </div>
+    <div class="divider">lub</div>
+
+    <a href="/oauth2/authorization/google" class="google-btn" style="padding: 12px; font-size: 15px;">
+        <i class="fa-brands fa-google" style="font-size: 18px; margin-right: 8px;"></i> Zaloguj się przez Google
+    </a>
+
+    <p id="result"></p>
+    <a href="register.html" class="link">Nie masz konta? Zarejestruj się</a>
+</div>
+</body>
+</html>

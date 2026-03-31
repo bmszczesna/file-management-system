@@ -1,0 +1,37 @@
+<!DOCTYPE html>
+<html lang="pl">
+<head>
+    <meta charset="UTF-8">
+    <title>Panel Administratora</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="style.css">
+    <script src="script.js" defer></script>
+</head>
+<body>
+<div class="dashboard-container">
+    <div class="navbar">
+        <div class="nav-left">
+            <i class="fa-solid fa-shield-cat logo-icon-small" style="color: #d13438;"></i>
+            <h2>LogBook (Azure SQL Data)</h2>
+        </div>
+        <div class="nav-right">
+            <a id="backToDashboard" class="logout-btn">Wróć</a>
+        </div>
+    </div>
+
+    <div class="file-list-wrapper">
+        <table class="file-table">
+            <thead>
+            <tr>
+                <th>ID</th>
+                <th>Użytkownik</th>
+                <th>Zdarzenie (Action)</th>
+                <th>Data i Czas</th>
+            </tr>
+            </thead>
+            <tbody id="logTableBody"></tbody>
+        </table>
+    </div>
+</div>
+</body>
+</html>

@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="pl">
+<head>
+    <meta charset="UTF-8">
+    <title>Twoje Pliki - System Azure</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="style.css">
+    <script src="script.js" defer></script>
+</head>
+<body>
+
+<div class="dashboard-container">
+
+    <div class="navbar">
+        <div class="nav-left">
+            <i class="fa-solid fa-cloud logo-icon-small"></i>
+            <h2>Moje Pliki</h2>
+        </div>
+        <div class="nav-right">
+            <a id="logbookLink" class="admin-btn">
+            <i class="fa-solid fa-user-shield"></i> LogBook
+            </a>
+
+            <button class="logout-btn" onclick="logout()">
+                <i class="fa-solid fa-right-from-bracket"></i> Wyloguj
+            </button>
+        </div>
+    </div>
+
+    <div class="action-bar">
+        <input type="file" id="fileInput" style="display: none;" onchange="handleFileSelect()">
+
+        <button class="upload-btn" onclick="document.getElementById('fileInput').click()">
+            <i class="fa-solid fa-cloud-arrow-up"></i> Wyślij nowy plik
+        </button>
+
+        <div class="search-box">
+            <i class="fa-solid fa-search"></i>
+            <input type="text" placeholder="Szukaj pliku...">
+        </div>
+    </div>
+
+    <div class="file-list-wrapper">
+        <table class="file-table">
+            <thead>
+            <tr>
+                <th style="width: 50px;">Typ</th>
+                <th>Nazwa pliku</th>
+                <th>Data przesłania</th>
+                <th>Rozmiar</th>
+                <th style="text-align: right; padding-right: 30px;">Akcje</th>
+            </tr>
+            </thead>
+
+            <!-- 🔥 PUSTA TABELA – dynamika z JS -->
+            <tbody id="fileListBody"></tbody>
+        </table>
+    </div>
+
+    <p id="statusMessage" style="margin-top: 15px; font-size: 13px; color: #666;"></p>
+</div>
+
+</body>
+</html>

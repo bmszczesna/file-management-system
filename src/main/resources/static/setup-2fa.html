@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html lang="pl">
+<head>
+    <meta charset="UTF-8">
+    <title>Konfiguracja 2FA</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
+    <link rel="stylesheet" href="style.css">
+    <script src="script.js" defer></script>
+</head>
+<body onload="initSetup2FA()"> <div class="container" style="max-width: 500px;">
+    <i class="fa-solid fa-triangle-exclamation" style="font-size: 48px; color: #ffaa44; margin-bottom: 20px;"></i>
+    <h2>Wymagane zabezpieczenie</h2>
+    <p class="subtitle">Twoje konto musi być chronione weryfikacją dwuetapową. Skonfiguruj ją teraz, aby uzyskać dostęp.</p>
+
+    <div style="background: #f9f9f9; padding: 20px; border-radius: 8px; margin-bottom: 20px;">
+        <p style="font-weight: 500; margin-bottom: 10px;">1. Zeskanuj kod w Google Authenticator:</p>
+        <div id="qrcode" style="display: flex; justify-content: center;"></div>
+    </div>
+
+    <p style="font-weight: 500; margin-bottom: 10px; text-align: left;">2. Wpisz kod z aplikacji:</p>
+
+    <div class="input-group">
+        <i class="fa-solid fa-key icon"></i>
+        <input type="text" id="setupCode" placeholder="Np. 123456" style="text-align: center; letter-spacing: 3px; font-size: 18px; padding-right: 50px;">
+    </div>
+
+    <button onclick="verifyAndActivate()">
+        Aktywuj i przejdź dalej <div class="spinner"></div>
+    </button>
+
+    <p id="result"></p>
+</div>
+
+</body>
+</html>
